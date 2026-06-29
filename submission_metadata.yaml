@@ -1,0 +1,54 @@
+team_name: "codebynilesh"
+primary_contact:
+  name: "Nilesh Jadhav"
+  email: "nileshjadhav.pro@gmail.com"
+  phone: "+91-9307568271"
+
+team_members:
+  - name: "Nilesh Jadhav"
+    email: "nileshjadhav.pro@gmail.com"
+    role: "ML Engineer"
+
+github_repo: "https://github.com/codebynilesh/ai-candidate-ranker"
+reproduce_command: "python rank.py --candidates ./data/candidates.jsonl --jd ./data/job_description.docx --out ./output/submission.csv"
+
+compute:
+  platform: "Local CPU machine"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  Used Claude for architecture discussion and code scaffolding. Used Copilot
+  for autocomplete. No candidate data was sent to any LLM at inference time.
+  All ranking is performed locally on CPU using sentence-transformers (MiniLM)
+  with TF-IDF fallback.
+
+methodology_summary: |
+  Hybrid scoring system combining six signals:
+  (1) Semantic similarity between JD and full candidate profile via
+  all-MiniLM-L6-v2 sentence embeddings (30%);
+  (2) Skill match with trust multiplier from endorsements and years used (25%);
+  (3) Experience-range fit with bell-curve centering (15%);
+  (4) Title and seniority alignment (12%);
+  (5) Behavioral activity signals — response rate, recency, notice period (10%);
+  (6) Career trajectory — job-hopping detection, education, growth verbs (8%).
+  A multiplicative honeypot penalty pushes profiles with impossible claims
+  (tenure exceeding company age, expert-in-many-with-zero-years) to the bottom.
+  Runs in under 3 minutes on CPU for the full pool.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
