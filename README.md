@@ -5,7 +5,7 @@ A CPU-only, no-network hybrid candidate ranking system.
 ## Architecture
 
 Six-signal weighted scorer with honeypot detection:
-
+```
 | Signal | Weight | Method |
 |--------|-------:|--------|
 | Semantic similarity | 30% | MiniLM sentence embeddings (TF-IDF fallback) |
@@ -14,7 +14,7 @@ Six-signal weighted scorer with honeypot detection:
 | Title/seniority | 12% | Token overlap + level alignment |
 | Activity signals | 10% | Response rate, recency, notice period |
 | Career trajectory | 8% | Job-hopping penalty, education, growth verbs |
-
+```
 Honeypot penalty (multiplicative 0–0.9) for profiles with impossible claims
 like tenure exceeding company age.
 
@@ -22,7 +22,7 @@ like tenure exceeding company age.
 
 ```bash
 pip install -r requirements.txt
-
+```
 Reproduce submission
 ```bash
 python rank.py \
